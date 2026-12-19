@@ -2,6 +2,10 @@ name: Build APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'MyCal2.zip'
+      - '.github/workflows/build.yml'
 
 permissions:
   contents: write
@@ -29,4 +33,4 @@ jobs:
         run: |
           cp MyCalApp/app/build/outputs/apk/debug/app-debug.apk MyCal.apk
           gh release delete apk --yes --cleanup-tag || true
-          gh release create apk MyCal.apk --title "MyCal APK" --notes "MyCal 10.0.5"
+          gh release create apk MyCal.apk --title "MyCal APK" --notes "MyCal 10.0.6"
